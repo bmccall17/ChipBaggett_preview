@@ -2,11 +2,11 @@
 const modal = document.querySelector('#modal');
 const body = document.querySelector('#modal-body');
 const panels = {
- review: '<p class="eyebrow">DESIGN PREVIEW · NOVEMBER 2026</p><h2>Shared Ground, developed.</h2><p>This preview follows the November 21 page plan. Explore Welcome, About, Practice / Contact, Contemplations, and Books using the main navigation.</p><p>The supplied bio and cover inform draft copy and imagery. Chip’s approval is still needed for public copy, current practice details, selected quotations, library pieces, and media.</p><p>The welcome video, sample, transcript, and reader responses have labeled placeholders. Full audiobook files are held privately. The publishing portal is an interactive design demonstration.</p>',
+ review: '<p class="eyebrow">DESIGN PREVIEW · NOVEMBER 2026</p><h2>Shared Ground, developed.</h2><p>This preview follows the November 21 page plan. Explore Welcome, About, Practice / Contact, Contemplations, and Books using the main navigation.</p><p>The supplied bio and cover inform draft copy and imagery. Chip’s approval is still needed for public copy, current practice details, selected quotations, library pieces, and media.</p><p>The Books page includes the supplied retail sample in a working audio player. The welcome video and reader responses remain labeled placeholders. The sample transcript still needs Chip’s review. Full audiobook files are held privately. The publishing portal is an interactive design demonstration. The Books page also has an interactive purchase and listening preview; payments and full-book delivery are not connected. <a class="text-link" href="commerce-review.html">Compare ecommerce options</a></p>',
  welcome: '<p class="eyebrow">WELCOME VIDEO PREVIEW</p><h2>A welcome from Chip</h2><p>A short, personal greeting will appear here when an approved video is ready. A deliberate play control will let visitors choose when to listen.</p><a class="text-link" href="about.html">Meet Chip</a>',
  writing: '<p class="eyebrow">CONTEMPLATION · LAYOUT PREVIEW</p><h2>A place for a quiet reflection</h2><p class="note">Title, final writing, and publication choice to be supplied.</p><p>The reading view will offer a clear title, an optional introduction, and a comfortable column of text. If Chip records the piece, its player will sit alongside a readable text version.</p>',
  audio: '<p class="eyebrow">AUDIO · LAYOUT PREVIEW</p><h2>A few minutes in good company</h2><p>A mobile-friendly player will appear here when the recording is selected and approved.</p><details open><summary>Read the text version</summary><p>The checked transcript of the recording will appear here.</p></details>',
- sample: '<p class="eyebrow">RETAIL SAMPLE · PREVIEW</p><h2>A Companion in Difficult Moments</h2><p>The supplied retail sample is 4 minutes, 32 seconds. Playback will be added after website approval, together with a checked transcript.</p><p class="note">The full audiobook is retained as private source material.</p>',
+ sample: '<p class="eyebrow">RETAIL SAMPLE · PREVIEW</p><h2>A Companion in Difficult Moments</h2><p>The supplied retail sample is 4 minutes, 32 seconds and is available on the Books page. <a class="text-link" href="books.html#sample">Play the sample</a>. The transcript still needs review.</p><p class="note">The full audiobook is retained as private source material.</p>',
  payment: '<p class="eyebrow">EXISTING CLIENTS</p><h2>Service payments</h2><p>This space will link to the existing service-payment route once Chip confirms it. No payment is taken by this design preview.</p>',
  credits: '<h2>Images in this preview</h2><p>Chip’s portrait and the Waking Up Together cover come from the existing site. The new audiobook cover was supplied by Chip. The landscape is an illustration from the earlier concepts.</p><p>The audience photograph is illustrative and does not depict Chip’s clients or events. <a class="text-link" href="https://www.pexels.com/photo/people-sitting-in-circle-during-group-therapy-7925558/">View the Pexels source</a></p>'
 };
@@ -28,3 +28,15 @@ document.addEventListener('click', event => {
  if(tab){document.querySelectorAll('[data-portal]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));document.querySelector('#portal-fields').innerHTML=portalViews[tab.dataset.portal];document.querySelector('#demo-save').hidden=tab.dataset.portal==='visits';document.querySelector('#save-status').textContent='';}
  if(event.target.closest('#demo-save'))document.querySelector('#save-status').textContent='Demo preview complete. Nothing has been saved or published.';
 });
+
+const sampleAudio = document.querySelector('#retail-sample');
+if (sampleAudio) {
+ sampleAudio.addEventListener('error', () => {
+  const status = document.querySelector('#audio-status');
+  status.hidden = false;
+  status.textContent = 'The sample could not load. Please try the MP3 link above.';
+ });
+ document.addEventListener('play', event => {
+  if (event.target instanceof HTMLMediaElement) document.querySelectorAll('audio').forEach(player => { if (player !== event.target) player.pause(); });
+ }, true);
+}
