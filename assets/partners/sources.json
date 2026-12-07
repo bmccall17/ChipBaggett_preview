@@ -1,0 +1,9 @@
+{
+ "retrieved":"2026-12-07",
+ "purpose":"Identify planned audiobook platforms in the design preview. Availability is not confirmed. Brand marks belong to their respective owners.",
+ "assets":[
+  {"file":"audible-logo.png","source":"https://www.audible.com/press/corporate","download":"https://assets.ctfassets.net/w4a4f9fjulfj/5R7JQiS3oQY2eFd2OazGdc/8eee5aea22a4882345f591bbd5be9029/1_Audible_Logo.zip","member":"1_Audible_Logo/RGB/Audible_Logo_IronandSolar_RGB.png","treatment":"Original PNG; preserved aspect ratio."},
+  {"file":"apple-books-icon.svg","source":"https://authors.apple.com/promote/","download":"https://tools.applemediaservices.com/_next/static/media/books.ce579e15.svg","treatment":"Original icon from Apple marketing toolbox, with Apple Books text label."},
+  {"file":"spotify-logo.svg","source":"https://developer.spotify.com/documentation/design","download":"https://developer.spotify.com/images/guidelines/design/2024-spotify-full-logo.zip","member":"Full_Logo_Black_RGB.svg","treatment":"Original full monochrome logo on light background; rendered at least 70 CSS pixels wide in tested layouts."}
+ ]
+}
